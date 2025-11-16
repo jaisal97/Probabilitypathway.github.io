@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Pathway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .celebration {
+            animation: celebrate 2s ease-in-out;
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .badge-unlock {
+            animation: badgeUnlock 1s ease-out;
+        }
+        
+        @keyframes badgeUnlock {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-3xl font-bold text-center mb-2">🎯 Probability Pathway</h1>
+            <p class="text-center text-blue-100">Transform attempts into inevitable success</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex space-x-1 overflow-x-auto py-2">
+                <button onclick="showSection('dashboard')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-blue-100 text-blue-700">Dashboard</button>
+                <button onclick="showSection('keep-trying')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100">Keep Trying</button>
+                <button onclick="showSection('many-ways')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100">Many Ways</button>
+                <button onclick="showSection('learning-boost')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100">Learning Boost</button>
+                <button onclick="showSection('reality-check')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100">Reality Check</button>
+                <button onclick="showSection('gamified')" class="nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100">Game Progress</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-4 py-6">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Simple Rule Card -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Simple Rule</h2>
+                    <div class="space-y-4">
+                        <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded">
+                            <p class="text-red-700 font-medium">One attempt = Small odds</p>
+                        </div>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+                            <p class="text-yellow-700 font-medium">Many attempts = High odds</p>
+                        </div>
+                        <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded">
+                            <p class="text-green-700 font-medium">Many smart attempts = Inevitable success</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">🏆 Your Stats</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Attempts:</span>
+                            <span class="font-bold text-blue-600" id="total-attempts">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Active Goals:</span>
+                            <span class="font-bold text-green-600" id="active-goals">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Probability Points:</span>
+                            <span class="font-bold text-purple-600" id="total-points">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Current Level:</span>
+                            <span class="font-bold text-orange-600" id="current-level">1</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Consistency:</span>
+                            <span class="font-bold text-indigo-600" id="consistency-score">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Badges -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">🏅 Recent Badges</h3>
+                <div id="recent-badges" class="flex flex-wrap gap-3">
+                    <div class="text-gray-500 text-center py-8">Start making attempts to unlock badges!</div>
+                </div>
+            </div>
+
+            <!-- Consistency Meter -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">📊 Consistency Meter</h3>
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>Usage Consistency</span>
+                        <span id="consistency-percentage">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div id="consistency-progress" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div class="text-center">
+                        <div class="font-bold text-indigo-600" id="days-active">0</div>
+                        <div class="text-gray-600">Days Active</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-purple-600" id="total-days">0</div>
+                        <div class="text-gray-600">Total Days</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-green-600" id="current-streak-days">0</div>
+                        <div class="text-gray-600">Current Streak</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-orange-600" id="best-streak-days">0</div>
+                        <div class="text-gray-600">Best Streak</div>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-indigo-50 rounded-lg">
+                    <p class="text-sm text-indigo-700" id="consistency-message">Start using the app daily to build consistency!</p>
+                </div>
+            </div>
+
+            <!-- Backup & Settings -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">💾 Backup & Settings</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                        <button onclick="downloadBackup()" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
+                            📥 Download Backup
+                        </button>
+                        <div class="relative">
+                            <input type="file" id="backup-file" accept=".json" onchange="importBackup(event)" class="hidden">
+                            <button onclick="document.getElementById('backup-file').click()" class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium">
+                                📤 Import Backup
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="p-3 bg-gray-50 rounded-lg">
+                            <div class="font-medium text-gray-700">Auto Backup Status</div>
+                            <div class="text-gray-600" id="backup-status">Weekly backups enabled</div>
+                            <div class="text-gray-500 text-xs mt-1" id="next-backup-info">Next backup: Loading...</div>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            Backups include all your goals, progress, and achievements
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivational Quote -->
+            <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl shadow-lg p-6 text-white">
+                <h3 class="text-lg font-semibold mb-2">💡 Daily Motivation</h3>
+                <p class="text-lg italic" id="daily-quote">"Success is the sum of small efforts repeated day in and day out." - Robert Collier</p>
+            </div>
+        </div>
+
+        <!-- Keep Trying Section -->
+        <div id="keep-trying" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🎯 Keep Trying Tracker</h2>
+                
+                <!-- Add Goal Form -->
+                <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-3">Add New Goal</h3>
+                    <div class="flex gap-3">
+                        <input type="text" id="goal-input" placeholder="Enter your goal..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <button onclick="addGoal()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">Add Goal</button>
+                    </div>
+                </div>
+
+                <!-- Goals List -->
+                <div id="goals-list" class="space-y-4">
+                    <div class="text-gray-500 text-center py-8">Add your first goal to start tracking attempts!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Many Ways Section -->
+        <div id="many-ways" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🛤️ Many Ways Strategy</h2>
+                
+                <div class="mb-6 p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-3">Add Approach to Goal</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <select id="approach-goal-select" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                            <option value="">Select a goal...</option>
+                        </select>
+                        <input type="text" id="approach-input" placeholder="New approach..." class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                        <button onclick="addApproach()" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium">Add Approach</button>
+                    </div>
+                </div>
+
+                <div id="approaches-list" class="space-y-4">
+                    <div class="text-gray-500 text-center py-8">Add goals first, then create multiple approaches for each!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Boost Section -->
+        <div id="learning-boost" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📚 Learning Boost Journal</h2>
+                
+                <div class="mb-6 p-4 bg-yellow-50 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-3">Record Learning</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <select id="learning-goal-select" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500">
+                            <option value="">Select a goal...</option>
+                        </select>
+                        <textarea id="learning-input" placeholder="What did you learn from this attempt?" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 h-24 resize-none"></textarea>
+                        <button onclick="addLearning()" class="px-6 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 font-medium">Record Learning</button>
+                    </div>
+                </div>
+
+                <div id="learning-list" class="space-y-4">
+                    <div class="text-gray-500 text-center py-8">Start recording what you learn from each attempt!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reality Check Section -->
+        <div id="reality-check" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">⏰ Reality Check Planner</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-purple-50 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-3">Set Budget for Goal</h3>
+                        <div class="space-y-3">
+                            <select id="budget-goal-select" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                                <option value="">Select a goal...</option>
+                            </select>
+                            <input type="number" id="time-budget" placeholder="Hours per week" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <input type="number" id="money-budget" placeholder="Budget (₹)" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <button onclick="setBudget()" class="w-full px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-medium">Set Budget</button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-3">Budget Overview</h3>
+                        <div id="budget-overview" class="space-y-2 text-sm">
+                            <div class="text-gray-500">Set budgets for your goals to see efficiency metrics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gamified Progress Section -->
+        <div id="gamified" class="section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Level Progress -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">🎮 Level Progress</h2>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Level <span id="level-display">1</span></span>
+                            <span><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="xp-progress" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600" id="points-display">0</div>
+                        <div class="text-gray-600">Probability Points</div>
+                    </div>
+                </div>
+
+                <!-- Badges Collection -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">🏅 Badge Collection</h2>
+                    <div id="badges-grid" class="grid grid-cols-3 gap-3">
+                        <!-- Badges will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Streaks -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">🔥 Streaks & Achievements</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-orange-50 rounded-lg">
+                            <div class="text-2xl font-bold text-orange-600" id="current-streak">0</div>
+                            <div class="text-gray-600">Current Streak</div>
+                        </div>
+                        <div class="text-center p-4 bg-red-50 rounded-lg">
+                            <div class="text-2xl font-bold text-red-600" id="best-streak">0</div>
+                            <div class="text-gray-600">Best Streak</div>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="total-achievements">0</div>
+                            <div class="text-gray-600">Total Achievements</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebration-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center celebration">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2" id="celebration-title">Congratulations!</h3>
+            <p class="text-gray-600 mb-6" id="celebration-message">You've achieved something great!</p>
+            <button onclick="closeCelebration()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let appData = {
+            goals: [],
+            approaches: {},
+            learnings: {},
+            budgets: {},
+            points: 0,
+            level: 1,
+            xp: 0,
+            streak: 0,
+            bestStreak: 0,
+            badges: [],
+            lastAttemptDate: null,
+            activeDays: [],
+            firstUseDate: null,
+            consistencyStreak: 0,
+            bestConsistencyStreak: 0,
+            lastBackupDate: null,
+            backupSettings: {
+                autoBackup: true,
+                frequency: 7 // days
+            }
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('probabilityPathway');
+            if (saved) {
+                appData = { ...appData, ...JSON.parse(saved) };
+            }
+            
+            // Initialize first use date if not set
+            if (!appData.firstUseDate) {
+                appData.firstUseDate = new Date().toISOString().split('T')[0];
+            }
+            
+            // Track today's usage
+            trackDailyUsage();
+            updateAllDisplays();
+        }
+
+        // Track daily usage
+        function trackDailyUsage() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            if (!appData.activeDays.includes(today)) {
+                appData.activeDays.push(today);
+                
+                // Update consistency streak
+                const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+                if (appData.activeDays.includes(yesterday)) {
+                    appData.consistencyStreak++;
+                } else {
+                    appData.consistencyStreak = 1;
+                }
+                
+                appData.bestConsistencyStreak = Math.max(appData.bestConsistencyStreak, appData.consistencyStreak);
+                saveData();
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('probabilityPathway', JSON.stringify(appData));
+        }
+
+        // Calculate consistency metrics
+        function calculateConsistency() {
+            if (!appData.firstUseDate) return { percentage: 0, totalDays: 0, activeDays: 0 };
+            
+            const firstDate = new Date(appData.firstUseDate);
+            const today = new Date();
+            
+            // Set both dates to start of day for accurate comparison
+            firstDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+            
+            const totalDays = Math.floor((today - firstDate) / (1000 * 60 * 60 * 24)) + 1;
+            const activeDays = appData.activeDays.length;
+            const percentage = totalDays > 0 ? Math.round((activeDays / totalDays) * 100) : 0;
+            
+            return { percentage, totalDays, activeDays };
+        }
+
+        // Get consistency message
+        function getConsistencyMessage(percentage) {
+            if (percentage >= 90) return "🔥 Incredible consistency! You're unstoppable!";
+            if (percentage >= 75) return "⭐ Excellent consistency! Keep up the great work!";
+            if (percentage >= 60) return "👍 Good consistency! You're building a strong habit!";
+            if (percentage >= 40) return "📈 Making progress! Try to use the app more regularly.";
+            if (percentage >= 20) return "🌱 Getting started! Consistency is key to success.";
+            return "💪 Start using the app daily to build consistency!";
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap text-gray-600 hover:bg-gray-100';
+            });
+            event.target.className = 'nav-btn px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-blue-100 text-blue-700';
+            
+            updateSelectOptions();
+        }
+
+        // Add goal
+        function addGoal() {
+            const input = document.getElementById('goal-input');
+            const goalText = input.value.trim();
+            
+            if (goalText) {
+                const goal = {
+                    id: Date.now(),
+                    text: goalText,
+                    attempts: 0,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+                
+                appData.goals.push(goal);
+                appData.approaches[goal.id] = [];
+                appData.learnings[goal.id] = [];
+                
+                input.value = '';
+                updateGoalsList();
+                updateSelectOptions();
+                saveData();
+                
+                // Award points for setting a goal
+                awardPoints(10, 'Goal Set!');
+                checkBadges();
+            }
+        }
+
+        // Add attempt to goal
+        function addAttempt(goalId) {
+            const goal = appData.goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.attempts++;
+                
+                // Update streak
+                const today = new Date().toDateString();
+                if (appData.lastAttemptDate === today) {
+                    // Same day, don't break streak
+                } else if (appData.lastAttemptDate === new Date(Date.now() - 86400000).toDateString()) {
+                    // Yesterday, continue streak
+                    appData.streak++;
+                } else {
+                    // Break in streak
+                    appData.streak = 1;
+                }
+                appData.lastAttemptDate = today;
+                appData.bestStreak = Math.max(appData.bestStreak, appData.streak);
+                
+                updateGoalsList();
+                saveData();
+                
+                // Award points for attempt
+                awardPoints(5, 'Attempt Made!');
+                checkBadges();
+                
+                // Show probability increase
+                showProbabilityIncrease(goal);
+            }
+        }
+
+        // Complete goal
+        function completeGoal(goalId) {
+            const goal = appData.goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = true;
+                updateGoalsList();
+                saveData();
+                
+                // Award completion points
+                awardPoints(50, 'Goal Completed!');
+                checkBadges();
+                
+                // Show celebration
+                showCelebration('🎯 Goal Achieved!', `Congratulations on completing "${goal.text}"! Your persistence paid off!`);
+            }
+        }
+
+        // Delete goal
+        function deleteGoal(goalId) {
+            appData.goals = appData.goals.filter(g => g.id !== goalId);
+            delete appData.approaches[goalId];
+            delete appData.learnings[goalId];
+            delete appData.budgets[goalId];
+            
+            updateGoalsList();
+            updateSelectOptions();
+            saveData();
+        }
+
+        // Add approach
+        function addApproach() {
+            const goalSelect = document.getElementById('approach-goal-select');
+            const input = document.getElementById('approach-input');
+            const goalId = parseInt(goalSelect.value);
+            const approachText = input.value.trim();
+            
+            if (goalId && approachText) {
+                const approach = {
+                    id: Date.now(),
+                    text: approachText,
+                    attempts: 0
+                };
+                
+                appData.approaches[goalId].push(approach);
+                input.value = '';
+                updateApproachesList();
+                saveData();
+                
+                awardPoints(8, 'New Approach!');
+                checkBadges();
+            }
+        }
+
+        // Add learning
+        function addLearning() {
+            const goalSelect = document.getElementById('learning-goal-select');
+            const input = document.getElementById('learning-input');
+            const goalId = parseInt(goalSelect.value);
+            const learningText = input.value.trim();
+            
+            if (goalId && learningText) {
+                const learning = {
+                    id: Date.now(),
+                    text: learningText,
+                    date: new Date().toLocaleDateString()
+                };
+                
+                appData.learnings[goalId].push(learning);
+                input.value = '';
+                updateLearningsList();
+                saveData();
+                
+                awardPoints(12, 'Learning Recorded!');
+                checkBadges();
+            }
+        }
+
+        // Set budget
+        function setBudget() {
+            const goalSelect = document.getElementById('budget-goal-select');
+            const timeInput = document.getElementById('time-budget');
+            const moneyInput = document.getElementById('money-budget');
+            const goalId = parseInt(goalSelect.value);
+            
+            if (goalId) {
+                appData.budgets[goalId] = {
+                    timePerWeek: parseInt(timeInput.value) || 0,
+                    moneyBudget: parseInt(moneyInput.value) || 0
+                };
+                
+                timeInput.value = '';
+                moneyInput.value = '';
+                updateBudgetOverview();
+                saveData();
+                
+                awardPoints(15, 'Budget Set!');
+            }
+        }
+
+        // Award points and level up
+        function awardPoints(points, reason) {
+            appData.points += points;
+            appData.xp += points;
+            
+            // Check for level up
+            const xpNeeded = appData.level * 100;
+            if (appData.xp >= xpNeeded) {
+                appData.level++;
+                appData.xp = 0;
+                showCelebration('🎉 Level Up!', `You've reached level ${appData.level}! Keep up the great work!`);
+            }
+            
+            updateAllDisplays();
+            saveData();
+            
+            // Show points notification
+            showPointsNotification(points, reason);
+        }
+
+        // Check and award badges
+        function checkBadges() {
+            const totalAttempts = appData.goals.reduce((sum, goal) => sum + goal.attempts, 0);
+            const completedGoals = appData.goals.filter(g => g.completed).length;
+            const totalApproaches = Object.values(appData.approaches).reduce((sum, arr) => sum + arr.length, 0);
+            
+            const consistency = calculateConsistency();
+            
+            const badgeChecks = [
+                { id: 'first-goal', name: 'Goal Setter', condition: appData.goals.length >= 1, emoji: '🎯' },
+                { id: 'persistent', name: 'Persistent', condition: totalAttempts >= 10, emoji: '💪' },
+                { id: 'creative', name: 'Creative Explorer', condition: totalApproaches >= 5, emoji: '🧠' },
+                { id: 'achiever', name: 'Achiever', condition: completedGoals >= 1, emoji: '🏆' },
+                { id: 'streak-master', name: 'Streak Master', condition: appData.bestStreak >= 7, emoji: '🔥' },
+                { id: 'level-5', name: 'Rising Star', condition: appData.level >= 5, emoji: '⭐' },
+                { id: 'points-1000', name: 'Point Collector', condition: appData.points >= 1000, emoji: '💎' },
+                { id: 'consistent-user', name: 'Consistent User', condition: appData.bestConsistencyStreak >= 7, emoji: '📅' },
+                { id: 'habit-master', name: 'Habit Master', condition: consistency.percentage >= 80, emoji: '🎖️' }
+            ];
+            
+            badgeChecks.forEach(badge => {
+                if (badge.condition && !appData.badges.includes(badge.id)) {
+                    appData.badges.push(badge.id);
+                    showBadgeUnlock(badge);
+                }
+            });
+            
+            updateBadgesDisplay();
+        }
+
+        // Show celebration modal
+        function showCelebration(title, message) {
+            document.getElementById('celebration-title').textContent = title;
+            document.getElementById('celebration-message').textContent = message;
+            document.getElementById('celebration-modal').classList.remove('hidden');
+        }
+
+        function closeCelebration() {
+            document.getElementById('celebration-modal').classList.add('hidden');
+        }
+
+        // Show badge unlock
+        function showBadgeUnlock(badge) {
+            showCelebration('🏅 Badge Unlocked!', `You've earned the "${badge.name}" badge! ${badge.emoji}`);
+        }
+
+        // Show points notification
+        function showPointsNotification(points, reason) {
+            // Create floating notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 pulse-glow';
+            notification.innerHTML = `+${points} points - ${reason}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Show probability increase
+        function showProbabilityIncrease(goal) {
+            const probability = Math.min(95, goal.attempts * 1.8 + Math.random() * 5);
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-32 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            notification.innerHTML = `📈 Success probability: ${probability.toFixed(1)}%`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Update functions
+        function updateGoalsList() {
+            const container = document.getElementById('goals-list');
+            
+            if (appData.goals.length === 0) {
+                container.innerHTML = '<div class="text-gray-500 text-center py-8">Add your first goal to start tracking attempts!</div>';
+                return;
+            }
+            
+            container.innerHTML = appData.goals.map(goal => {
+                const probability = Math.min(95, goal.attempts * 1.8 + Math.random() * 5);
+                const approaches = appData.approaches[goal.id] || [];
+                const totalApproaches = approaches.length;
+                const combinedProbability = Math.min(98, probability + (totalApproaches * 2));
+                
+                return `
+                    <div class="border border-gray-200 rounded-lg p-4 ${goal.completed ? 'bg-green-50 border-green-200' : ''}">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-semibold text-gray-800 ${goal.completed ? 'line-through text-green-600' : ''}">${goal.text}</h3>
+                            <div class="flex gap-2">
+                                ${!goal.completed ? `<button onclick="addAttempt(${goal.id})" class="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">+1 Attempt</button>` : ''}
+                                ${!goal.completed ? `<button onclick="completeGoal(${goal.id})" class="px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700">Complete</button>` : ''}
+                                <button onclick="deleteGoal(${goal.id})" class="px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700">Delete</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-600">Attempts:</span>
+                                <span class="font-bold text-blue-600">${goal.attempts}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Approaches:</span>
+                                <span class="font-bold text-green-600">${totalApproaches}</span>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Success Probability</span>
+                                <span>${combinedProbability.toFixed(1)}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 h-2 rounded-full progress-bar" style="width: ${combinedProbability}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateApproachesList() {
+            const container = document.getElementById('approaches-list');
+            
+            if (appData.goals.length === 0) {
+                container.innerHTML = '<div class="text-gray-500 text-center py-8">Add goals first, then create multiple approaches for each!</div>';
+                return;
+            }
+            
+            const html = appData.goals.map(goal => {
+                const approaches = appData.approaches[goal.id] || [];
+                if (approaches.length === 0) return '';
+                
+                return `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-800 mb-3">${goal.text}</h3>
+                        <div class="space-y-2">
+                            ${approaches.map(approach => `
+                                <div class="flex justify-between items-center bg-gray-50 p-3 rounded">
+                                    <span>${approach.text}</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="addApproachAttempt(${goal.id}, ${approach.id})" class="px-2 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700">Try (${approach.attempts})</button>
+                                        <button onclick="deleteApproach(${goal.id}, ${approach.id})" class="px-2 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700">×</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-3 text-sm text-gray-600">
+                            Combined success rate: <span class="font-bold text-green-600">${Math.min(98, approaches.length * 8 + goal.attempts * 1.5).toFixed(1)}%</span>
+                        </div>
+                    </div>
+                `;
+            }).filter(html => html).join('');
+            
+            container.innerHTML = html || '<div class="text-gray-500 text-center py-8">Add approaches to your goals to increase success probability!</div>';
+        }
+
+        function updateLearningsList() {
+            const container = document.getElementById('learning-list');
+            
+            if (appData.goals.length === 0) {
+                container.innerHTML = '<div class="text-gray-500 text-center py-8">Start recording what you learn from each attempt!</div>';
+                return;
+            }
+            
+            const html = appData.goals.map(goal => {
+                const learnings = appData.learnings[goal.id] || [];
+                if (learnings.length === 0) return '';
+                
+                return `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-800 mb-3">${goal.text}</h3>
+                        <div class="space-y-3">
+                            ${learnings.map((learning, index) => `
+                                <div class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+                                    <div class="flex justify-between items-start">
+                                        <p class="text-gray-700 flex-1">${learning.text}</p>
+                                        <button onclick="deleteLearning(${goal.id}, ${learning.id})" class="ml-2 text-red-600 hover:text-red-800">×</button>
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-2">Learning #${index + 1} - ${learning.date}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-3 text-sm text-green-600 font-medium">
+                            📈 Improvement rate: +${learnings.length * 5}% from learnings
+                        </div>
+                    </div>
+                `;
+            }).filter(html => html).join('');
+            
+            container.innerHTML = html || '<div class="text-gray-500 text-center py-8">Record your learnings to track improvement!</div>';
+        }
+
+        function updateBudgetOverview() {
+            const container = document.getElementById('budget-overview');
+            
+            const html = appData.goals.map(goal => {
+                const budget = appData.budgets[goal.id];
+                if (!budget) return '';
+                
+                const efficiency = goal.attempts > 0 ? (budget.timePerWeek / goal.attempts).toFixed(1) : 'N/A';
+                
+                return `
+                    <div class="border-b border-gray-200 pb-2 mb-2">
+                        <div class="font-medium text-gray-800">${goal.text}</div>
+                        <div class="text-gray-600">Time: ${budget.timePerWeek}h/week | Budget: ₹${budget.moneyBudget}</div>
+                        <div class="text-green-600">Efficiency: ${efficiency} hours per attempt</div>
+                    </div>
+                `;
+            }).filter(html => html).join('');
+            
+            container.innerHTML = html || '<div class="text-gray-500">Set budgets for your goals to see efficiency metrics</div>';
+        }
+
+        function updateSelectOptions() {
+            const selects = ['approach-goal-select', 'learning-goal-select', 'budget-goal-select'];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                const currentValue = select.value;
+                
+                select.innerHTML = '<option value="">Select a goal...</option>' + 
+                    appData.goals.filter(g => !g.completed).map(goal => 
+                        `<option value="${goal.id}">${goal.text}</option>`
+                    ).join('');
+                
+                if (currentValue) select.value = currentValue;
+            });
+        }
+
+        function updateBadgesDisplay() {
+            const badges = [
+                { id: 'first-goal', name: 'Goal Setter', emoji: '🎯' },
+                { id: 'persistent', name: 'Persistent', emoji: '💪' },
+                { id: 'creative', name: 'Creative Explorer', emoji: '🧠' },
+                { id: 'achiever', name: 'Achiever', emoji: '🏆' },
+                { id: 'streak-master', name: 'Streak Master', emoji: '🔥' },
+                { id: 'level-5', name: 'Rising Star', emoji: '⭐' },
+                { id: 'points-1000', name: 'Point Collector', emoji: '💎' },
+                { id: 'consistent-user', name: 'Consistent User', emoji: '📅' },
+                { id: 'habit-master', name: 'Habit Master', emoji: '🎖️' }
+            ];
+            
+            const container = document.getElementById('badges-grid');
+            container.innerHTML = badges.map(badge => {
+                const earned = appData.badges.includes(badge.id);
+                return `
+                    <div class="text-center p-3 rounded-lg ${earned ? 'bg-yellow-50 border-2 border-yellow-300' : 'bg-gray-100 border-2 border-gray-200'} ${earned ? 'badge-unlock' : ''}">
+                        <div class="text-2xl mb-1 ${earned ? '' : 'grayscale opacity-50'}">${badge.emoji}</div>
+                        <div class="text-xs font-medium ${earned ? 'text-yellow-700' : 'text-gray-500'}">${badge.name}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Update recent badges
+            const recentContainer = document.getElementById('recent-badges');
+            const recentBadges = appData.badges.slice(-3);
+            
+            if (recentBadges.length === 0) {
+                recentContainer.innerHTML = '<div class="text-gray-500 text-center py-8">Start making attempts to unlock badges!</div>';
+            } else {
+                recentContainer.innerHTML = recentBadges.map(badgeId => {
+                    const badge = badges.find(b => b.id === badgeId);
+                    return `
+                        <div class="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2">
+                            <span class="text-xl">${badge.emoji}</span>
+                            <span class="font-medium text-yellow-700">${badge.name}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function updateAllDisplays() {
+            // Update dashboard stats
+            const totalAttempts = appData.goals.reduce((sum, goal) => sum + goal.attempts, 0);
+            const activeGoals = appData.goals.filter(g => !g.completed).length;
+            const consistency = calculateConsistency();
+            
+            document.getElementById('total-attempts').textContent = totalAttempts;
+            document.getElementById('active-goals').textContent = activeGoals;
+            document.getElementById('total-points').textContent = appData.points;
+            document.getElementById('current-level').textContent = appData.level;
+            document.getElementById('consistency-score').textContent = consistency.percentage + '%';
+            
+            // Update consistency meter
+            document.getElementById('consistency-percentage').textContent = consistency.percentage + '%';
+            document.getElementById('consistency-progress').style.width = consistency.percentage + '%';
+            document.getElementById('days-active').textContent = consistency.activeDays;
+            document.getElementById('total-days').textContent = consistency.totalDays;
+            document.getElementById('current-streak-days').textContent = appData.consistencyStreak;
+            document.getElementById('best-streak-days').textContent = appData.bestConsistencyStreak;
+            document.getElementById('consistency-message').textContent = getConsistencyMessage(consistency.percentage);
+            
+            // Update gamified section
+            document.getElementById('level-display').textContent = appData.level;
+            document.getElementById('current-xp').textContent = appData.xp;
+            document.getElementById('next-level-xp').textContent = appData.level * 100;
+            document.getElementById('points-display').textContent = appData.points;
+            document.getElementById('current-streak').textContent = appData.streak;
+            document.getElementById('best-streak').textContent = appData.bestStreak;
+            document.getElementById('total-achievements').textContent = appData.badges.length;
+            
+            // Update XP progress bar
+            const xpProgress = (appData.xp / (appData.level * 100)) * 100;
+            document.getElementById('xp-progress').style.width = xpProgress + '%';
+            
+            // Update all lists
+            updateGoalsList();
+            updateApproachesList();
+            updateLearningsList();
+            updateBudgetOverview();
+            updateBadgesDisplay();
+        }
+
+        // Additional helper functions
+        function addApproachAttempt(goalId, approachId) {
+            const approaches = appData.approaches[goalId];
+            const approach = approaches.find(a => a.id === approachId);
+            if (approach) {
+                approach.attempts++;
+                updateApproachesList();
+                saveData();
+                awardPoints(3, 'Approach Tried!');
+            }
+        }
+
+        function deleteApproach(goalId, approachId) {
+            appData.approaches[goalId] = appData.approaches[goalId].filter(a => a.id !== approachId);
+            updateApproachesList();
+            saveData();
+        }
+
+        function deleteLearning(goalId, learningId) {
+            appData.learnings[goalId] = appData.learnings[goalId].filter(l => l.id !== learningId);
+            updateLearningsList();
+            saveData();
+        }
+
+        // Motivational quotes
+        const quotes = [
+            "Success is the sum of small efforts repeated day in and day out. - Robert Collier",
+            "The difference between ordinary and extraordinary is that little extra. - Jimmy Johnson",
+            "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts. - Winston Churchill",
+            "The only impossible journey is the one you never begin. - Tony Robbins"
+        ];
+
+        function updateDailyQuote() {
+            const today = new Date().getDate();
+            const quote = quotes[today % quotes.length];
+            document.getElementById('daily-quote').textContent = quote;
+        }
+
+        // Backup System Functions
+        function downloadBackup() {
+            const backupData = {
+                ...appData,
+                backupDate: new Date().toISOString(),
+                backupType: 'manual',
+                version: '1.0'
+            };
+            
+            const dataStr = JSON.stringify(backupData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `probability-pathway-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            showBackupNotification('Manual backup downloaded successfully!', 'green');
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const backupData = JSON.parse(e.target.result);
+                    
+                    // Validate backup data structure
+                    if (!backupData.goals || !Array.isArray(backupData.goals)) {
+                        throw new Error('Invalid backup file format');
+                    }
+                    
+                    // Restore data
+                    appData = { ...appData, ...backupData };
+                    
+                    // Ensure required properties exist
+                    if (!appData.backupSettings) {
+                        appData.backupSettings = { autoBackup: true, frequency: 7 };
+                    }
+                    
+                    saveData();
+                    updateAllDisplays();
+                    updateNextBackupInfo();
+                    
+                    showBackupNotification('Backup imported successfully!', 'green');
+                    
+                } catch (error) {
+                    showBackupNotification('Error importing backup: Invalid file format', 'red');
+                }
+            };
+            reader.readAsText(file);
+            
+            // Reset file input
+            event.target.value = '';
+        }
+
+        function checkAutoBackup() {
+            if (!appData.backupSettings.autoBackup) return;
+            
+            const now = new Date();
+            const lastBackup = appData.lastBackupDate ? new Date(appData.lastBackupDate) : null;
+            
+            if (!lastBackup || (now - lastBackup) >= (appData.backupSettings.frequency * 24 * 60 * 60 * 1000)) {
+                performAutoBackup();
+            }
+        }
+
+        function performAutoBackup() {
+            const backupData = {
+                ...appData,
+                backupDate: new Date().toISOString(),
+                backupType: 'automatic',
+                version: '1.0'
+            };
+            
+            const dataStr = JSON.stringify(backupData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `probability-pathway-auto-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            // Update last backup date
+            appData.lastBackupDate = new Date().toISOString();
+            saveData();
+            updateNextBackupInfo();
+            
+            showBackupNotification('Weekly backup completed automatically!', 'purple');
+        }
+
+        function updateNextBackupInfo() {
+            const nextBackupElement = document.getElementById('next-backup-info');
+            
+            if (!appData.backupSettings.autoBackup) {
+                nextBackupElement.textContent = 'Auto backup disabled';
+                return;
+            }
+            
+            const lastBackup = appData.lastBackupDate ? new Date(appData.lastBackupDate) : new Date();
+            const nextBackup = new Date(lastBackup.getTime() + (appData.backupSettings.frequency * 24 * 60 * 60 * 1000));
+            const now = new Date();
+            
+            if (nextBackup <= now) {
+                nextBackupElement.textContent = 'Backup due now';
+            } else {
+                const daysUntil = Math.ceil((nextBackup - now) / (24 * 60 * 60 * 1000));
+                nextBackupElement.textContent = `Next backup: ${daysUntil} day${daysUntil === 1 ? '' : 's'}`;
+            }
+        }
+
+        function showBackupNotification(message, color) {
+            const notification = document.createElement('div');
+            const colorClasses = {
+                green: 'bg-green-500',
+                purple: 'bg-purple-500',
+                red: 'bg-red-500'
+            };
+            
+            notification.className = `fixed top-20 right-4 ${colorClasses[color]} text-white px-4 py-2 rounded-lg shadow-lg z-50`;
+            notification.innerHTML = `💾 ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateDailyQuote();
+            updateNextBackupInfo();
+            checkAutoBackup();
+            
+            // Add enter key support for inputs
+            document.getElementById('goal-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addGoal();
+            });
+            
+            document.getElementById('approach-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addApproach();
+            });
+            
+            // Debug: Log consistency data on fresh start
+            console.log('Fresh start - Consistency data:', {
+                firstUseDate: appData.firstUseDate,
+                activeDays: appData.activeDays,
+                consistencyStreak: appData.consistencyStreak,
+                bestConsistencyStreak: appData.bestConsistencyStreak,
+                consistency: calculateConsistency()
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9782a15905e974f4',t:'MTc1NjcwNzI5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
